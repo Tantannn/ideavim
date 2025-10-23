@@ -9,6 +9,7 @@
 " text scroll if you mouse-click near the start or end of the window.
 set scrolloff=5
 
+let mapleader = " "
 
 " Do incremental searching.
 set incsearch
@@ -27,13 +28,18 @@ set timeoutlen=1001
 set clipboard+=unnamed
 set relativenumber
 
-
 "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
 "" Map \r to the Reformat Code action
 "map \r <Action>(ReformatCode)
 
 "" Map <leader>d to start debug
 "map <leader>d <Action>(Debug)
+
+nnoremap <leader>Y "+Y
+xnoremap <leader>p "_dP
+nnoremap <leader>o o<Esc>
+nnoremap <leader>O O<Esc>
+
 
 "" Map \b to toggle the breakpoint on the current line
 "map \b <Action>(ToggleLineBreakpoint)
