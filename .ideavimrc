@@ -39,7 +39,7 @@ nnoremap <leader>Y "+Y
 xnoremap <leader>p "_dP
 nnoremap <leader>o o<Esc>
 nnoremap <leader>O O<Esc>
-map <C-n> <Action>(EditorDuplicateCaretBelow)
+nnoremap <C-n> <Action>(EditorDuplicateCaretBelow)
 
 nnoremap ]b <Action>(NextTab)
 nnoremap [b <Action>(PreviousTab)
