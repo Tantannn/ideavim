@@ -8,6 +8,7 @@
 " Show a few lines of context around the cursor. Note that this makes the
 " text scroll if you mouse-click near the start or end of the window.
 set scrolloff=5
+set NERDTree
 
 let mapleader = " "
 
@@ -23,10 +24,14 @@ map Q gq
 Plug 'machakann/vim-highlightedyank'
 " Commentary plugin
 Plug 'tpope/vim-commentary'
+
 imap jk <Esc>
 set timeoutlen=1001
 set clipboard+=unnamed
 set relativenumber
+" set easymotion
+" set multicursor
+" set switch
 
 "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
 "" Map \r to the Reformat Code action
@@ -35,20 +40,22 @@ set relativenumber
 "" Map <leader>d to start debug
 "map <leader>d <Action>(Debug)
 
-nnoremap <leader>Y "+Y
+xnoremap <leader>Y "+Y
 xnoremap <leader>p "_dP
 nnoremap <leader>o o<Esc>
 nnoremap <leader>O O<Esc>
-nnoremap <C-n> <Action>(EditorDuplicateCaretBelow)
-
+ 
 " --- Arrow key movement in insert mode ---
 inoremap <C-h> <Left>     " Move left
 inoremap <C-j> <Down>     " Move down
 inoremap <C-k> <Up>       " Move up
 inoremap <C-l> <Right>    " Move right
+ 
+nmap ]b <Action>(NextTab)
+nmap [b <Action>(PreviousTab)
 
-nnoremap ]b <Action>(NextTab)
-nnoremap [b <Action>(PreviousTab)
+nnoremap <C-s> :Switch<CR>
+nnoremap - :NERDTreeToggle<CR>
 
 "" Map \b to toggle the breakpoint on the current line
 "map \b <Action>(ToggleLineBreakpoint)
