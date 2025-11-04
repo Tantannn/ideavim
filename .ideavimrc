@@ -41,6 +41,12 @@ nnoremap <leader>o o<Esc>
 nnoremap <leader>O O<Esc>
 nnoremap <C-n> <Action>(EditorDuplicateCaretBelow)
 
+" --- Arrow key movement in insert mode ---
+inoremap <C-h> <Left>     " Move left
+inoremap <C-j> <Down>     " Move down
+inoremap <C-k> <Up>       " Move up
+inoremap <C-l> <Right>    " Move right
+
 nnoremap ]b <Action>(NextTab)
 nnoremap [b <Action>(PreviousTab)
 
