@@ -26,13 +26,17 @@ Plug 'machakann/vim-highlightedyank'
 " Commentary plugin
 Plug 'tpope/vim-commentary'
 
+plug 'tpope/vim-surround'
+
+
 imap jk <Esc>
 set timeoutlen=1001
 set clipboard+=unnamed
 set relativenumber
 " set easymotion
 " set multicursor
-" set switch
+set switch
+set surround
 
 "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
 "" Map \r to the Reformat Code action
@@ -45,18 +49,23 @@ xnoremap <leader>Y "+Y
 xnoremap <leader>p "_dP
 nnoremap <leader>o o<Esc>
 nnoremap <leader>O O<Esc>
- 
-" --- Arrow key movement in insert mode ---
-inoremap <C-h> <Left>     " Move left
-inoremap <C-j> <Down>     " Move down
-inoremap <C-k> <Up>       " Move up
-inoremap <C-l> <Right>    " Move right
- 
+
 nmap ]b <Action>(NextTab)
 nmap [b <Action>(PreviousTab)
 
 nnoremap <C-s> :Switch<CR>
 nnoremap - :NERDTreeToggle<CR>
+
+nnoremap Y y$
+ 
+" --- Arrow key movement in insert mode ---
+inoremap <C-h> <Left>    
+inoremap <C-j> <Down>   
+inoremap <C-k> <Up>    
+inoremap <C-l> <Right>
+
+vnoremap J :action MoveLineDown<CR>
+vnoremap K :action MoveLineUp<CR>
 
 "" Map \b to toggle the breakpoint on the current line
 "map \b <Action>(ToggleLineBreakpoint)
