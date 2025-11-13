@@ -26,7 +26,7 @@ Plug 'machakann/vim-highlightedyank'
 " Commentary plugin
 Plug 'tpope/vim-commentary'
 
-plug 'tpope/vim-surround'
+Plug 'tpope/vim-surround'
 
 
 imap jk <Esc>
