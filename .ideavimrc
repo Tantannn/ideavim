@@ -23,36 +23,27 @@ map Q gq
 
 " --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
 
-" Highlight copied text
 Plug 'machakann/vim-highlightedyank'
-" Commentary plugin
 Plug 'tpope/vim-commentary'
 Plug 'terryma/vim-multiple-cursors'
+Plug 'justinmk/vim-sneak'
+Plug 'AndrewRadev/switch.vim'
 
 imap jk <Esc>
 set timeoutlen=1001
 set clipboard+=unnamed
 set relativenumber
-set multicursor
-" set easymotion
+set switch
 
 "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
 "" Map \r to the Reformat Code action
 "map \r <Action>(ReformatCode)
 
-"" Map <leader>d to start debug
-"map <leader>d <Action>(Debug)
-
-map <leader>w <Plug>(multicursor-msw)
-
 xnoremap <leader>Y "+Y
 xnoremap <leader>p "_dP
+
 nnoremap <leader>o o<Esc>
 nnoremap <leader>O O<Esc>
-
-nmap ]b <Action>(NextTab)
-nmap [b <Action>(PreviousTab)
-
 nnoremap <C-s> :Switch<CR>
 nnoremap - :NERDTreeToggle<CR>
 nnoremap Y y$
@@ -69,6 +60,16 @@ vnoremap K :action MoveLineUp<CR>
 map <C-n> <A-n>
 map <C-x> <A-x>
 map <C-p> <A-p>
+map gs <Plug>(easymotion-prefix)
+
+map f <Plug>Sneak_f
+map F <Plug>Sneak_F
+map t <Plug>Sneak_t
+map T <Plug>Sneak_T
+
+nmap ]b <Action>(NextTab)
+nmap [b <Action>(PreviousTab)
+
 
 "" Map \b to toggle the breakpoint on the current line
 "map \b <Action>(ToggleLineBreakpoint)
