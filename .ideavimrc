@@ -10,6 +10,8 @@
 " text scroll if you mouse-click near the start or end of the window.
 set scrolloff=5
 set NERDTree
+set switch
+set surround
 
 let mapleader = " "
 
@@ -25,18 +27,14 @@ map Q gq
 Plug 'machakann/vim-highlightedyank'
 " Commentary plugin
 Plug 'tpope/vim-commentary'
-
-Plug 'tpope/vim-surround'
-
+Plug 'terryma/vim-multiple-cursors'
 
 imap jk <Esc>
 set timeoutlen=1001
 set clipboard+=unnamed
 set relativenumber
+set multicursor
 " set easymotion
-" set multicursor
-set switch
-set surround
 
 "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
 "" Map \r to the Reformat Code action
@@ -44,6 +42,8 @@ set surround
 
 "" Map <leader>d to start debug
 "map <leader>d <Action>(Debug)
+
+map <leader>w <Plug>(multicursor-msw)
 
 xnoremap <leader>Y "+Y
 xnoremap <leader>p "_dP
@@ -55,7 +55,6 @@ nmap [b <Action>(PreviousTab)
 
 nnoremap <C-s> :Switch<CR>
 nnoremap - :NERDTreeToggle<CR>
-
 nnoremap Y y$
  
 " --- Arrow key movement in insert mode ---
@@ -66,6 +65,10 @@ inoremap <C-l> <Right>
 
 vnoremap J :action MoveLineDown<CR>
 vnoremap K :action MoveLineUp<CR>
+
+map <C-n> <A-n>
+map <C-x> <A-x>
+map <C-p> <A-p>
 
 "" Map \b to toggle the breakpoint on the current line
 "map \b <Action>(ToggleLineBreakpoint)
