@@ -9,9 +9,13 @@
 " Show a few lines of context around the cursor. Note that this makes the
 " text scroll if you mouse-click near the start or end of the window.
 set scrolloff=5
+imap jk <Esc>
+set timeoutlen=1001
+set clipboard+=unnamed
+
+set relativenumber
 set NERDTree
 set switch
-set surround
 
 let mapleader = " "
 
@@ -27,16 +31,10 @@ Plug 'machakann/vim-highlightedyank'
 Plug 'tpope/vim-commentary'
 Plug 'terryma/vim-multiple-cursors'
 Plug 'justinmk/vim-sneak'
-Plug 'AndrewRadev/switch.vim'
+" Plug 'andrewRadev/switch.vim'
 
-imap jk <Esc>
-set timeoutlen=1001
-set clipboard+=unnamed
-set relativenumber
-set switch
-
-"" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
-"" Map \r to the Reformat Code action
+" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
+" Map \r to the Reformat Code action
 "map \r <Action>(ReformatCode)
 
 xnoremap <leader>Y "+Y
@@ -44,9 +42,9 @@ xnoremap <leader>p "_dP
 
 nnoremap <leader>o o<Esc>
 nnoremap <leader>O O<Esc>
-nnoremap <C-s> :Switch<CR>
-nnoremap - :NERDTreeToggle<CR>
 nnoremap Y y$
+
+nnoremap - :NERDTreeToggle<CR>
  
 " --- Arrow key movement in insert mode ---
 inoremap <C-h> <Left>    
@@ -71,5 +69,24 @@ nmap ]b <Action>(NextTab)
 nmap [b <Action>(PreviousTab)
 
 
-"" Map \b to toggle the breakpoint on the current line
+" Map \b to toggle the breakpoint on the current line
 "map \b <Action>(ToggleLineBreakpoint)
+
+" let g:switch_mapping = ''
+" let g:switch_custom_definitions = [
+"       \ ['true', 'false'],
+"       \ ['yes', 'no'],
+"       \ ['on', 'off'],
+"       \ ['enable', 'disable'],
+"       \ ['0', '1'],
+"       \ ['left', 'right'],
+"       \ ['&&', '||'],
+"       \ ['&', '|'],
+"       \ ['up', 'down'],
+"       \ ['right', 'left'],
+"       \ ['===', '!=='],
+"       \ ['==', '!='],
+"       \ ['and', 'or'],
+"       \ ]
+      
+nnoremap <A-s> :Switch<CR>
