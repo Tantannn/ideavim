@@ -68,6 +68,7 @@ map T <Plug>Sneak_T
 nmap ]b <Action>(NextTab)
 nmap [b <Action>(PreviousTab)
 
+nnoremap <A-s> :Switch<CR>
 
 " Map \b to toggle the breakpoint on the current line
 "map \b <Action>(ToggleLineBreakpoint)
@@ -89,4 +90,3 @@ nmap [b <Action>(PreviousTab)
 "       \ ['and', 'or'],
 "       \ ]
       
-nnoremap <A-s> :Switch<CR>
