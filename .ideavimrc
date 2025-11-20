@@ -10,12 +10,14 @@
 " text scroll if you mouse-click near the start or end of the window.
 set scrolloff=5
 imap jk <Esc>
+imap ks <Esc>
 set timeoutlen=1001
 set clipboard+=unnamed
 
 set relativenumber
 set NERDTree
 set switch
+" set easymotion
 
 let mapleader = " "
 
@@ -58,7 +60,7 @@ vnoremap K :action MoveLineUp<CR>
 map <C-n> <A-n>
 map <C-x> <A-x>
 map <C-p> <A-p>
-map gs <Plug>(easymotion-prefix)
+" map gs <Plug>(easymotion-prefix)
 
 map f <Plug>Sneak_f
 map F <Plug>Sneak_F
@@ -69,6 +71,8 @@ nmap ]b <Action>(NextTab)
 nmap [b <Action>(PreviousTab)
 
 nnoremap <A-s> :Switch<CR>
+nnoremap <A-c> :close<CR>
+nnoremap <Tab> <C-w>w
 
 " Map \b to toggle the breakpoint on the current line
 "map \b <Action>(ToggleLineBreakpoint)
