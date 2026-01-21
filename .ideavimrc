@@ -10,6 +10,7 @@ set scrolloff=5
 imap jk <Esc>
 imap ks <Esc>
 set timeoutlen=1001
+
 set clipboard+=unnamed
 
 set relativenumber
